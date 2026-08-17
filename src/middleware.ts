@@ -28,6 +28,6 @@ export default async function authMiddleware(req: Request, res: Response, next: 
             return res.json({})
         }
     } catch (err) {
-        console.log(err) 
+        return res.status(401).json({ message: "Invalid or expired token" })
     }
 }

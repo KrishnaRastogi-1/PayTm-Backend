@@ -107,7 +107,7 @@ userRouter.put("/update", authMiddleware, async (req, res) => {
 
     const { success, data } = updatePassSchema.safeParse(body);
     if (!success) {
-        return res.status(411).json({
+        return res.status(400).json({
             message: "Error while updating information"
         })
     }
@@ -118,6 +118,25 @@ userRouter.put("/update", authMiddleware, async (req, res) => {
 
     return res.status(200).json({
         message: "Password updated successfully"
+    })
+})
+
+userRouter.get("/me", authMiddleware, async (req, res) => {
+    if (!req.userId) {
+        return res.status(401).json({ message: "Unauthorized" })
+    }
+
+    const user = await User.findById(req.userId);
+
+    if (!user) {
+        return res.status(404).json({ message: "User not found" })
+    }
+
+    return res.json({
+        username: user.username,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        _id: user._id
     })
 })
 

@@ -16,11 +16,15 @@ accountRouter.get("/balance", authMiddleware, async (req, res) => {
         userId: req.userId
     })
 
-    if (account) {
-        return res.json({
-            balance: account.balance
+    if (!account) {
+        return res.status(404).json({
+            message: "Account not found"
         })
     }
+
+    return res.json({
+        balance: account.balance
+    })
 })
 
 accountRouter.post("/transfer", authMiddleware, async (req, res) => {
