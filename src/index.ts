@@ -6,8 +6,7 @@ import mainRouter from "./router/index.js";
 dotenv.config()
 const app = express();
 const PORT = process.env.PORT;
-app.use(cors({ origin: "pay-tm-frontend-omega.vercel.app
-" }));
+app.use(cors({ origin: "pay-tm-frontend-omega.vercel.app" }));
 app.use(express.json());
 
 app.use("/api/v1", mainRouter);
